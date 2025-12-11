@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Bill Lennox - Developer Portfolio</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght:400;700;900&family=Rajdhani:wght@300;400;600;700&family=Share+Tech+Mono&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --neon-cyan: #00f0ff;
+            --neon-purple: #bf00ff;
+            --neon-green: #00ff88;
+            --dark-bg: #0a0a0f;
+            --dark-card: #15151f;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0b0;
+        }
+        
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            cursor: none;
+        }
+        
+        /* Custom Cursor */
+        .cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--neon-cyan);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 10000;
+            transition: all 0.1s ease;
+            box-shadow: 0 0 20px var(--neon-cyan);
+        }
+        
+        .cursor-trail {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: var(--neon-purple);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.6;
+            box-shadow: 0 0 10px var(--neon-purple);
+        }
+        
+        /* Grid Background */
+        .grid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        /* Particle Canvas */
+        #particleCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+        
+        /* Video Section Container */
+        .video-section {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+            clip-path: inset(0);
+        }
+        
+        .video-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(10, 10, 15, 0.85), rgba(21, 21, 31, 0.7));
+            z-index: 3;
+        }
+        
+        /* Hero Section */
+        .hero {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .hero-content {
+            max-width: 1200px;
+        }
+        
+        .glitch {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(3rem, 10vw, 8rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            position: relative;
+            text-shadow: 
+                0.05em 0 0 var(--neon-cyan),
+                -0.025em -0.05em 0 var(--neon-purple),
+                0.025em 0.05em 0 var(--neon-green);
+            animation: glitch 500ms infinite;
+        }
+        
+        @keyframes glitch {
+            0% {
+                text-shadow: 
+                    0.05em 0 0 var(--neon-cyan),
+                    -0.05em -0.025em 0 var(--neon-purple),
+                    -0.025em 0.05em 0 var(--neon-green);
+            }
+            14% {
+                text-shadow: 
+                    0.05em 0 0 var(--neon-cyan),
+                    -0.05em -0.025em 0 var(--neon-purple),
+                    -0.025em 0.05em 0 var(--neon-green);
+            }
+            15% {
+                text-shadow: 
+                    -0.05em -0.025em 0 var(--neon-cyan),
+                    0.025em 0.025em 0 var(--neon-purple),
+                    -0.05em -0.05em 0 var(--neon-green);
+            }
+            49% {
+                text-shadow: 
+                    -0.05em -0.025em 0 var(--neon-cyan),
+                    0.025em 0.025em 0 var(--neon-purple),
+                    -0.05em -0.05em 0 var(--neon-green);
+            }
+            50% {
+                text-shadow: 
+                    0.025em 0.05em 0 var(--neon-cyan),
+                    0.05em 0 0 var(--neon-purple),
+                    0 -0.05em 0 var(--neon-green);
+            }
+            99% {
+                text-shadow: 
+                    0.025em 0.05em 0 var(--neon-cyan),
+                    0.05em 0 0 var(--neon-purple),
+                    0 -0.05em 0 var(--neon-green);
+            }
+            100% {
+                text-shadow: 
+                    -0.025em 0 0 var(--neon-cyan),
+                    -0.025em -0.025em 0 var(--neon-purple),
+                    -0.025em -0.05em 0 var(--neon-green);
+            }
+        }
+        
+        .hero-subtitle {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            color: var(--neon-green);
+            margin-top: 1rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.5s;
+        }
+        
+        .hero-description {
+            font-size: clamp(1rem, 2vw, 1.5rem);
+            color: var(--text-secondary);
+            margin-top: 2rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 1s;
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 2rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(10, 10, 15, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+        }
+        
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 20px var(--neon-cyan);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            position: relative;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--neon-cyan);
+            box-shadow: 0 0 10px var(--neon-cyan);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--neon-cyan);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        /* Content Sections */
+        .section {
+            position: relative;
+            min-height: 100vh;
+            padding: 8rem 4rem;
+            z-index: 10;
+        }
+        
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 3rem;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+        
+        .skill-card {
+            background: var(--dark-card);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent,
+                rgba(0, 240, 255, 0.1),
+                transparent
+            );
+            transform: rotate(45deg);
+            transition: all 0.5s;
+        }
+        
+        .skill-card:hover::before {
+            left: 100%;
+        }
+        
+        .skill-card:hover {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.3);
+            transform: translateY(-10px);
+        }
+        
+        .skill-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .skill-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--neon-cyan);
+        }
+        
+        /* Project Slider */
+        .slider-container {
+            position: relative;
+            max-width: 1200px;
+            margin: 4rem auto;
+            overflow: hidden;
+        }
+        
+        .slider {
+            display: flex;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .slide {
+            min-width: 100%;
+            padding: 3rem;
+            background: var(--dark-card);
+            border-radius: 20px;
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .slide::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.1), rgba(191, 0, 255, 0.1));
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        
+        .slide:hover::after {
+            opacity: 1;
+        }
+        
+        .project-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            color: var(--neon-green);
+            opacity: 0;
+            animation: slideInLeft 1s ease forwards;
+        }
+        
+        @keyframes slideInLeft {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+        }
+        
+        .project-description {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: slideInLeft 1s ease forwards 0.2s;
+        }
+        
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .tech-tag {
+            padding: 0.5rem 1.5rem;
+            background: rgba(0, 240, 255, 0.1);
+            border: 1px solid var(--neon-cyan);
+            border-radius: 50px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--neon-cyan);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+        }
+        
+        .slider-controls {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .slider-btn {
+            width: 60px;
+            height: 60px;
+            background: var(--dark-card);
+            border: 2px solid var(--neon-cyan);
+            border-radius: 50%;
+            color: var(--neon-cyan);
+            font-size: 1.5rem;
+            cursor: none;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .slider-btn:hover {
+            background: var(--neon-cyan);
+            color: var(--dark-bg);
+            box-shadow: 0 0 30px var(--neon-cyan);
+            transform: scale(1.1);
+        }
+        
+        /* Forms */
+        .form-container {
+            max-width: 800px;
+            margin: 4rem auto;
+            background: var(--dark-card);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 240, 255, 0.2);
+        }
+        
+        .form-group {
+            margin-bottom: 2rem;
+        }
+        
+        label {
+            display: block;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--neon-cyan);
+            font-size: 1.1rem;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(10, 10, 15, 0.8);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            border-radius: 5px;
+            color: var(--text-primary);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+        }
+        
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+            border: none;
+            border-radius: 50px;
+            color: var(--text-primary);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            cursor: none;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            box-shadow: 0 10px 40px rgba(0, 240, 255, 0.4);
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 60px rgba(0, 240, 255, 0.6);
+        }
+        
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+        }
+        
+        .scroll-indicator::before {
+            content: '';
+            width: 2px;
+            height: 60px;
+            background: linear-gradient(to bottom, var(--neon-cyan), transparent);
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: scrollDown 2s infinite;
+        }
+        
+        @keyframes scrollDown {
+            0% {
+                height: 0;
+                top: 0;
+            }
+            50% {
+                height: 60px;
+                top: 0;
+            }
+            100% {
+                height: 0;
+                top: 60px;
+            }
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem 2rem;
+            }
+            
+            .nav-links {
+                gap: 1.5rem;
+                font-size: 0.9rem;
+            }
+            
+            .section {
+                padding: 4rem 2rem;
+            }
+            
+            .form-container {
+                padding: 2rem;
+            }
+        }
+        
+        /* Video Chop Effect */
+        .chop-left {
+            clip-path: polygon(0 0, 40% 0, 40% 100%, 0 100%);
+            transform: translateX(-100px);
+            opacity: 0;
+        }
+        
+        .chop-right {
+            clip-path: polygon(60% 0, 100% 0, 100% 100%, 60% 100%);
+            transform: translateX(100px);
+            opacity: 0;
+        }
+        
+        .chop-center {
+            clip-path: polygon(40% 0, 60% 0, 60% 100%, 40% 100%);
+            filter: blur(10px);
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-trail"></div>
+    
+    <!-- Grid Background -->
+    <div class="grid-bg"></div>
+    
+    <!-- Particle Canvas -->
+    <canvas id="particleCanvas"></canvas>
+    
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">DIGITAL BILL LENNOX</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#quote">Get Quote</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+    
+    <!-- Hero Section with Video Background -->
+    <section id="home" class="video-section hero">
+        <video class="video-bg" autoplay muted loop playsinline id="heroVideo">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-digital-animation-of-futuristic-blocks-cyberpunk-background-49806-large.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+        <div class="hero-content">
+            <h1 class="glitch">DigitalBil</h1>
+            <p class="hero-subtitle">&lt; Full-Stack Developer | Software Architect /&gt;</p>
+            <p class="hero-description">
+                Creating cutting-edge applications that push the boundaries of technology. 
+                Specialized in Unity/Unreal Engine plugins, Windows applications, and commercial software solutions.
+            </p>
+        </div>
+        <div class="scroll-indicator"></div>
+    </section>
+    
+    <!-- Skills Section -->
+    <section id="skills" class="video-section section">
+        <video class="video-bg" autoplay muted loop playsinline>
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-glowing-blue-text-effect-on-black-background-49860-large.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+        <div style="position: relative; z-index: 10;">
+            <h2 class="section-title">Technical Arsenal</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon">⚙️</div>
+                    <div class="skill-name">C# / .NET</div>
+                    <p>Windows applications, MSIX packaging, WPF/WinForms development</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🎮</div>
+                    <div class="skill-name">Unity / Unreal Engine</div>
+                    <p>VR development, game plugins, cross-platform solutions, Desktop or Mobile Applications</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🌐</div>
+                    <div class="skill-name">Web Development</div>
+                    <p>React, PHP, Node.js, Modern Web Applications, Logical Problem Solving Solutions</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🔗</div>
+                    <div class="skill-name">API Integration</div>
+                    <p>RESTful APIs, SOAP Services, Third-Party Integrations</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🤖</div>
+                    <div class="skill-name">AI Integration</div>
+                    <p>Claude AI, OpenAI, Machine Learning Implementations</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">💾</div>
+                    <div class="skill-name">Database Systems</div>
+                    <p>SQL Server, MySQL, MongoDB, Data Architecture</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Projects Slider Section -->
+    <section id="projects" class="video-section section">
+        <video class="video-bg" autoplay muted loop playsinline>
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-circuit-board-with-lights-and-wires-49808-large.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+        <div style="position: relative; z-index: 10;">
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="slider-container">
+                <div class="slider" id="projectSlider">
+                    <div class="slide">
+                        <h3 class="project-title">DarkMode Master</h3>
+                        <p class="project-description">
+                            Professional Windows application providing comprehensive dark mode control including 
+                            force dark mode for legacy applications. Microsoft Store ready with MSIX packaging.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">C#</span>
+                            <span class="tech-tag">WPF</span>
+                            <span class="tech-tag">Windows API</span>
+                            <span class="tech-tag">MSIX</span>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <h3 class="project-title">Unity/Unreal Claude AI Plugin</h3>
+                        <p class="project-description">
+                            Revolutionary game development plugin with dual-engine support, built-in AI assistants 
+                            for code generation, debugging, and game design optimization.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Unity</span>
+                            <span class="tech-tag">Unreal Engine</span>
+                            <span class="tech-tag">AI Integration</span>
+                            <span class="tech-tag">C++/C#</span>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <h3 class="project-title">LaunchScore SaaS</h3>
+                        <p class="project-description">
+                            Software evaluation platform generating professional reports with pricing recommendations, 
+                            business model analysis, and comprehensive marketing plans.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">PHP</span>
+                            <span class="tech-tag">MySQL</span>
+                            <span class="tech-tag">Stripe</span>
+                            <span class="tech-tag">SaaS</span>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <h3 class="project-title">Green Screen Diagnostic Tool</h3>
+                        <p class="project-description">
+                            Commercial crash dump analyzer providing exact driver identification and resolution 
+                            steps for Windows crash events. Hardware-locked licensing system.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">C#</span>
+                            <span class="tech-tag">Diagnostics</span>
+                            <span class="tech-tag">Windows API</span>
+                            <span class="tech-tag">Security</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="slider-controls">
+                    <button class="slider-btn" onclick="prevSlide()">←</button>
+                    <button class="slider-btn" onclick="nextSlide()">→</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Quote Request Form -->
+    <section id="quote" class="video-section section">
+        <video class="video-bg" autoplay muted loop playsinline>
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-abstract-digital-technology-background-49820-large.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+        <div style="position: relative; z-index: 10;">
+            <h2 class="section-title">Request a Quote</h2>
+            <div class="form-container">
+                <form id="quoteForm">
+                    <div class="form-group">
+                        <label for="businessName">Business Name *</label>
+                        <input type="text" id="businessName" name="businessName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="quoteEmail">Email Address *</label>
+                        <input type="email" id="quoteEmail" name="quoteEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="quotePhone">Phone Number</label>
+                        <input type="tel" id="quotePhone" name="quotePhone">
+                    </div>
+                    <div class="form-group">
+                        <label for="projectType">Project Type *</label>
+                        <select id="projectType" name="projectType" required>
+                            <option value="">Select project type...</option>
+                            <option value="windows-app">Windows Desktop Application</option>
+                            <option value="web-app">Web Application</option>
+                            <option value="unity-plugin">Unity Plugin/Tool</option>
+                            <option value="unreal-plugin">Unreal Engine Plugin</option>
+                            <option value="api-integration">API Integration</option>
+                            <option value="database">Database System</option>
+                            <option value="vr-ar">VR/AR Development</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="budget">Estimated Budget</label>
+                        <select id="budget" name="budget">
+                            <option value="">Select budget range...</option>
+                            <option value="under-5k">Under $5,000</option>
+                            <option value="5k-10k">$5,000 - $10,000</option>
+                            <option value="10k-25k">$10,000 - $25,000</option>
+                            <option value="25k-50k">$25,000 - $50,000</option>
+                            <option value="over-50k">Over $50,000</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="timeline">Desired Timeline</label>
+                        <select id="timeline" name="timeline">
+                            <option value="">Select timeline...</option>
+                            <option value="urgent">Urgent (1-2 weeks)</option>
+                            <option value="fast">Fast (2-4 weeks)</option>
+                            <option value="normal">Normal (1-2 months)</option>
+                            <option value="flexible">Flexible (2+ months)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="projectDetails">Project Description *</label>
+                        <textarea id="projectDetails" name="projectDetails" required placeholder="Tell me about your project, goals, and requirements..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Request Quote</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Form -->
+    <section id="contact" class="video-section section">
+        <video class="video-bg" autoplay muted loop playsinline>
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-digital-communication-lines-49818-large.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+        <div style="position: relative; z-index: 10;">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="form-container">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Name *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject *</label>
+                        <input type="text" id="subject" name="subject" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" required placeholder="Your message here..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    <script>
+        // Custom Cursor
+        const cursor = document.querySelector('.cursor');
+        const trails = [];
+        
+        // Create cursor trails
+        for (let i = 0; i < 5; i++) {
+            const trail = document.createElement('div');
+            trail.className = 'cursor-trail';
+            document.body.appendChild(trail);
+            trails.push({element: trail, x: 0, y: 0});
+        }
+        
+        let mouseX = 0, mouseY = 0;
+        
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            cursor.style.left = mouseX + 'px';
+            cursor.style.top = mouseY + 'px';
+        });
+        
+        // Animate cursor trails
+        function animateTrails() {
+            let x = mouseX;
+            let y = mouseY;
+            
+            trails.forEach((trail, index) => {
+                trail.x += (x - trail.x) * 0.3;
+                trail.y += (y - trail.y) * 0.3;
+                trail.element.style.left = trail.x + 'px';
+                trail.element.style.top = trail.y + 'px';
+                x = trail.x;
+                y = trail.y;
+            });
+            
+            requestAnimationFrame(animateTrails);
+        }
+        animateTrails();
+        
+        // Particle System
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        
+        const particles = [];
+        const particleCount = 100;
+        
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2;
+                this.speedX = Math.random() * 0.5 - 0.25;
+                this.speedY = Math.random() * 0.5 - 0.25;
+                this.opacity = Math.random() * 0.5;
+            }
+            
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                
+                if (this.x > canvas.width) this.x = 0;
+                if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0;
+                if (this.y < 0) this.y = canvas.height;
+            }
+            
+            draw() {
+                ctx.fillStyle = `rgba(0, 240, 255, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+        
+        for (let i = 0; i < particleCount; i++) {
+            particles.push(new Particle());
+        }
+        
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            particles.forEach(particle => {
+                particle.update();
+                particle.draw();
+            });
+            
+            // Draw connections
+            particles.forEach((p1, i) => {
+                particles.slice(i + 1).forEach(p2 => {
+                    const dx = p1.x - p2.x;
+                    const dy = p1.y - p2.y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    
+                    if (distance < 100) {
+                        ctx.strokeStyle = `rgba(0, 240, 255, ${0.2 * (1 - distance / 100)})`;
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(p1.x, p1.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.stroke();
+                    }
+                });
+            });
+            
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+        
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+        
+        // Project Slider
+        let currentSlide = 0;
+        const slider = document.getElementById('projectSlider');
+        const slides = document.querySelectorAll('.slide');
+        
+        function updateSlider() {
+            slider.style.transform = `translateX(-${currentSlide * 100}%)`;
+        }
+        
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            updateSlider();
+        }
+        
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            updateSlider();
+        }
+        
+        // Auto-advance slider
+        setInterval(nextSlide, 5000);
+        
+        // Video Chop Effect on Scroll
+        const videoSections = document.querySelectorAll('.video-section');
+        const videos = document.querySelectorAll('.video-bg');
+        
+        let lastScrollY = window.scrollY;
+        let ticking = false;
+        
+        function updateVideoEffects() {
+            const scrollY = window.scrollY;
+            
+            videoSections.forEach((section, index) => {
+                const rect = section.getBoundingClientRect();
+                const video = videos[index];
+                
+                // Calculate scroll progress through this section
+                const sectionHeight = section.offsetHeight;
+                const scrollProgress = (scrollY - section.offsetTop + window.innerHeight) / (sectionHeight + window.innerHeight);
+                
+                // Apply chop effect when entering/leaving sections
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    // Section is visible
+                    if (rect.top < window.innerHeight * 0.3) {
+                        // Fully in view
+                        video.style.clipPath = 'polygon(0 0, 100% 0, 100% 100%, 0 100%)';
+                        video.style.transform = 'translateX(0) scale(1)';
+                        video.style.opacity = '1';
+                        video.style.filter = 'blur(0)';
+                    } else {
+                        // Entering view - chop effect
+                        const progress = rect.top / (window.innerHeight * 0.3);
+                        video.style.clipPath = `polygon(
+                            ${progress * 40}% 0, 
+                            ${100 - progress * 40}% 0, 
+                            ${100 - progress * 40}% 100%, 
+                            ${progress * 40}% 100%
+                        )`;
+                        video.style.transform = `translateX(0) scale(${1 + progress * 0.2})`;
+                        video.style.opacity = `${1 - progress * 0.5}`;
+                    }
+                } else if (rect.bottom < 0) {
+                    // Section above viewport - slide left
+                    video.style.clipPath = 'polygon(0 0, 30% 0, 30% 100%, 0 100%)';
+                    video.style.transform = 'translateX(-100px)';
+                    video.style.opacity = '0';
+                } else {
+                    // Section below viewport - slide right
+                    video.style.clipPath = 'polygon(70% 0, 100% 0, 100% 100%, 70% 100%)';
+                    video.style.transform = 'translateX(100px)';
+                    video.style.opacity = '0';
+                }
+            });
+            
+            ticking = false;
+        }
+        
+        function requestTick() {
+            if (!ticking) {
+                window.requestAnimationFrame(updateVideoEffects);
+                ticking = true;
+            }
+        }
+        
+        window.addEventListener('scroll', requestTick);
+        updateVideoEffects();
+        
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Form Submissions
+        document.getElementById('quoteForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Quote request submitted! I\'ll get back to you within 24 hours.');
+            e.target.reset();
+        });
+        
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Message sent successfully! I\'ll respond as soon as possible.');
+            e.target.reset();
+        });
+        
+        // Cursor hover effects on interactive elements
+        const interactiveElements = document.querySelectorAll('a, button, input, textarea, select');
+        interactiveElements.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursor.style.width = '40px';
+                cursor.style.height = '40px';
+                cursor.style.borderColor = 'var(--neon-purple)';
+                cursor.style.boxShadow = '0 0 30px var(--neon-purple)';
+            });
+            el.addEventListener('mouseleave', () => {
+                cursor.style.width = '20px';
+                cursor.style.height = '20px';
+                cursor.style.borderColor = 'var(--neon-cyan)';
+                cursor.style.boxShadow = '0 0 20px var(--neon-cyan)';
+            });
+        });
+    </script>
+</body>
+</html>
